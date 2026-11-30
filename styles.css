@@ -209,6 +209,12 @@ p { margin: 0; }
   opacity: 0; transition: opacity .45s ease;
 }
 .seat-media.portrait img { object-position: 50% 62%; }
+.seat-badge {
+  position: absolute; top: 14px; inset-inline-start: 14px; z-index: 2;
+  background: var(--honey); color: var(--espresso);
+  font-size: 13px; font-weight: 600; padding: 5px 12px; border-radius: 999px;
+  box-shadow: 0 8px 18px -10px rgba(42,33,24,.6);
+}
 .seat-media img.on { opacity: 1; }
 .seat-body { padding: 22px 24px 26px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
 .seat-body h3 { font-size: 26px; }
