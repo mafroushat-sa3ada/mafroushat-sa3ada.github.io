@@ -196,6 +196,37 @@ p { margin: 0; }
 .card:hover .swatch img { transform: scale(1.04); }
 .swatch { overflow: hidden; }
 
+/* ============ القعدات والألوان ============ */
+.seat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; }
+.seat-card {
+  background: var(--ivory); border-radius: var(--radius); overflow: hidden;
+  border: 1px solid var(--line); box-shadow: var(--shadow);
+  display: flex; flex-direction: column;
+}
+.seat-media { position: relative; aspect-ratio: 4 / 3; background: var(--butter); overflow: hidden; }
+.seat-media img {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+  opacity: 0; transition: opacity .45s ease;
+}
+.seat-media.portrait img { object-position: 50% 62%; }
+.seat-media img.on { opacity: 1; }
+.seat-body { padding: 22px 24px 26px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+.seat-body h3 { font-size: 26px; }
+.seat-body > p { color: var(--ink-soft); font-size: 16px; }
+.seat-body .seat-color { color: var(--espresso); font-size: 15px; margin-top: 4px; }
+.seat-color b { font-weight: 600; }
+.swatches { display: flex; flex-wrap: wrap; gap: 12px; }
+.swatches button {
+  width: 40px; height: 40px; border-radius: 50%; cursor: pointer; padding: 0;
+  background: var(--c); border: 3px solid var(--ivory);
+  box-shadow: 0 0 0 1px rgba(42,33,24,.22), 0 6px 14px -8px rgba(42,33,24,.5);
+  transition: box-shadow .2s ease, transform .2s ease;
+}
+.swatches button:hover { transform: scale(1.08); }
+.swatches button[aria-checked="true"] { box-shadow: 0 0 0 2px var(--espresso), 0 6px 14px -8px rgba(42,33,24,.5); }
+.seat-order { align-self: flex-start; margin-top: 8px; }
+.seat-note { margin-top: 26px; max-width: 46em; }
+
 /* ============ الرحلة ============ */
 .journey { background: var(--butter); }
 .steps {
@@ -334,7 +365,7 @@ p { margin: 0; }
 
 /* ============ الشاشات المتوسطة ============ */
 @media (max-width: 1020px) {
-  .cards { grid-template-columns: repeat(2, 1fr); }
+  .cards, .seat-grid { grid-template-columns: repeat(2, 1fr); }
   .steps { grid-template-columns: repeat(2, 1fr); gap: 34px 26px; }
   .steps::before { display: none; }
   .gallery-grid { grid-template-columns: 1fr 1fr; grid-template-rows: 300px 200px 200px; }
@@ -374,7 +405,7 @@ p { margin: 0; }
 }
 
 @media (max-width: 560px) {
-  .cards { grid-template-columns: 1fr; }
+  .cards, .seat-grid { grid-template-columns: 1fr; }
   .steps { grid-template-columns: 1fr; }
   .step { display: grid; grid-template-columns: 54px 1fr; column-gap: 16px; }
   .step-n { grid-row: span 2; margin: 0; }

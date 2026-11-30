@@ -6,9 +6,30 @@ document.documentElement.classList.add('js');
 
 // روابط واتساب الجاهزة: كل عنصر فيه data-wa يفتح محادثة برسالته
 document.querySelectorAll('[data-wa]').forEach((el) => {
-  el.href = waLink('مرحباً أتيليه السعادة، ' + el.dataset.wa);
+  el.href = waLink('مرحباً مفروشات السعادة، ' + el.dataset.wa);
   el.target = '_blank';
   el.rel = 'noopener';
+});
+
+// القعدات: الضغط على اللون يبدّل الصورة، وزر الطلب يرسل القعدة واللون على واتساب
+document.querySelectorAll('.seat-card').forEach((card) => {
+  const imgs = card.querySelectorAll('.seat-media img');
+  const label = card.querySelector('.seat-color b');
+  const order = card.querySelector('.seat-order');
+  const buttons = card.querySelectorAll('.swatches button');
+  const setOrder = (color) => {
+    order.href = waLink(`مرحباً مفروشات السعادة، أرغب في طلب «${card.dataset.model}» باللون: ${color}.`);
+    order.target = '_blank';
+    order.rel = 'noopener';
+  };
+  buttons.forEach((btn) => btn.addEventListener('click', () => {
+    const i = Number(btn.dataset.i);
+    imgs.forEach((img, k) => img.classList.toggle('on', k === i));
+    buttons.forEach((b) => b.setAttribute('aria-checked', String(b === btn)));
+    label.textContent = btn.dataset.name;
+    setOrder(btn.dataset.name);
+  }));
+  setOrder(buttons[0].dataset.name);
 });
 
 // القائمة في الجوال
@@ -43,9 +64,9 @@ if ('IntersectionObserver' in window) {
   revealEls.forEach((el) => el.classList.add('in'));
 }
 
-// إخفاء زر واتساب الثابت لما يكون نموذج الاستشارة ظاهر
+// إخفاء زر واتساب الثابت لما يكون نموذج الطلب ظاهر
 const sticky = document.querySelector('.sticky-cta');
-const consult = document.getElementById('consult');
+const consult = document.getElementById('order');
 if (sticky && consult && 'IntersectionObserver' in window) {
   new IntersectionObserver(([e]) => sticky.classList.toggle('hide', e.isIntersecting), { threshold: 0.15 })
     .observe(consult);
@@ -72,13 +93,13 @@ form.addEventListener('submit', (ev) => {
     return;
   }
   note.classList.remove('error');
-  note.textContent = 'تُرسَل بياناتك مباشرة إلى واتساب الأتيليه، ولا نحفظها في أي مكان.';
+  note.textContent = 'تُرسَل بياناتك مباشرة إلى واتساب المحل، ولا نحفظها في أي مكان.';
 
   const lines = [
-    'مرحباً أتيليه السعادة، أرغب في استشارة خاصة.',
+    'مرحباً مفروشات السعادة، أرغب في الطلب.',
     `الاسم: ${name}`,
     `المدينة: ${city}`,
-    `أبحث عن: ${data.get('need')}`,
+    `الطلب: ${data.get('need')}`,
     `موعد الاستلام: ${data.get('when')}`,
   ];
   const notes = (data.get('notes') || '').trim();
